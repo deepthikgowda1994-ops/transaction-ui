@@ -1,0 +1,24 @@
+.ef {
+    margin: auto;
+    max-width: 45rem;
+
+    &__form {
+        &__field {
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            align-items: center;
+            gap: 10px;
+
+            &__label {
+                margin-right: 2rem;
+                font-size: 1.5rem;
+                font-weight: 900;
+            }
+
+            &__input {
+                padding: 0.5rem;
+            }
+        }
+    }
+}

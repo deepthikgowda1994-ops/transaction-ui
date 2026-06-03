@@ -1,0 +1,11 @@
+<h1 class="header">Add Transaction </h1>
+
+@if(loading | async) {
+<div class="loading-overlay">
+    <div class="spinner"></div>
+</div>
+} @else {
+<app-budget-form [budgetForm]="transactionForm" [budgetCategories]="(transactionCategories | async) || []"
+    [paymentType]="(paymentType | async) || []" [transactionType]="transactionType"
+    (formSubmit)="submit($event)"></app-budget-form>
+}

@@ -1,0 +1,17 @@
+<div class="transaction-list-container">
+    @if(loading$ | async) {
+    <div class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+    } @else {
+    <h2>Transaction List</h2>
+    @if((transactions | async)?.length === 0) {
+    <div class="no-data">
+        No transactions found.
+    </div>
+    } @else {
+    <app-transaction-table [transactionData]="(transactions | async) || []" [columns]="columns">
+    </app-transaction-table>
+    }
+    }
+</div>

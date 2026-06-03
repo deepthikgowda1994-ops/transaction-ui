@@ -1,0 +1,46 @@
+<form [formGroup]="budgetForm" class="ef">
+    <div class="ef__form">
+        <!-- Add Transaction Type -->
+        <div class="ef__form__field">
+            <div class="ef__form__field__label">Transaction Type</div>
+            <select id="form-transactionType" formControlName="transactionType" class="ef__form__field__input">
+                @for(transaction of transactionType; track $index) {
+                <option [value]="transaction.key">{{ transaction.label }}</option>
+                }
+            </select>
+        </div>
+        <!-- Category -->
+        <div class="ef__form__field">
+            <div class="ef__form__field__label">Category</div>
+            <select id="form-category" formControlName="category" class="ef__form__field__input">
+                @for(category of budgetCategories; track $index) {
+                <option [ngValue]="category">{{ category.name }}</option>
+                }
+            </select>
+        </div>
+        <!-- amount  -->
+        <div class="ef__form__field">
+            <div class="ef__form__field__label">Amount</div>
+            <input formControlName="amount" placeholder="Amount" type="number" class="ef__form__field__input">
+        </div>
+        <!-- Date -->
+        <div class="ef__form__field">
+            <div class="ef__form__field__label">Date</div>
+            <input formControlName="date" placeholder="Date" type="date" class="ef__form__field__input">
+        </div>
+        <!-- Payment Method -->
+        <div class="ef__form__field">
+            <div class="ef__form__field__label">Payment Method</div>
+            <select formControlName="paymentMethod" class="ef__form__field__input">
+                @for(method of paymentType; track $index) {
+                <option [ngValue]="method">{{ method.name }}</option>
+                }
+            </select>
+        </div>
+        <div class="ef__form__field">
+            <div class="ef__form__field__label">Notes</div>
+            <input formControlName="notes" placeholder="Notes" type="text" class="ef__form__field__input">
+        </div>
+    </div>
+    <button btn [btnColor]="'green'" type="button" (click)="submit()">Submit</button>
+</form>
